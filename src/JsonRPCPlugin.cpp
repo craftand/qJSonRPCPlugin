@@ -148,11 +148,29 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
             //disable the normals on all loaded clouds!
             ccHObject::Container clouds;
             newGroup->filterChildren(clouds, true, CC_TYPES::POINT_CLOUD);
-            for (ccHObject* cloud : clouds)
-            {
-                if (cloud)
-                {
+            for (ccHObject* cloud : clouds) {
+                if (cloud)  {
                     static_cast<ccGenericPointCloud*>(cloud)->showNormals(false);
+                }
+            }
+
+            // apply matrix if possible
+            QList<QVariant> transformation = params["transformation"].toList();
+            if(transformation.size() == 4*4) {
+                std::vector<double> values(4*4);
+                bool success;
+                for(unsigned i; i < 4*4; ++i) {
+                    double d = transformation[i].toDouble(&success);
+                    qDebug() << transformation[i].toString() << transformation[i].toDouble();
+                    if(!success) {
+                        break;
+                    }
+                    values[((i%4)*4)+(i/4)] = d;
+                }
+                if(success) {
+                    ccGLMatrix mat = ccGLMatrix(values.data());
+                    qDebug() << "apply matrix: " << mat.toString();
+                    newGroup->setGLTransformation(mat);
                 }
             }
 

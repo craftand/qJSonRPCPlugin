@@ -6,7 +6,7 @@ import websockets
 async def hello():
     uri = "ws://localhost:6001"
     async with websockets.connect(uri) as websocket:
-        await websocket.send('{"jsonrpc": "2.0", "method": "open2", "params": {"filename": "/home/adib/Dokumente/teapt.ply"}, "id": 4}')
+        await websocket.send('{"jsonrpc": "2.0", "method": "open", "params": {"filename": "/home/adib/Dokumente/teapot.ply"}, "id": 4}')
         result = await websocket.recv()
         print("result: ", result)
 
