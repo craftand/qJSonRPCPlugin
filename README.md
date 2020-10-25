@@ -34,7 +34,7 @@ git submodule add git@gitlab.com:theadib/jsonrpcplugin.git
 cd cc/CloudCompare
 mkdir build
 cd build
-cmake ..
+cmake-gui ..
 make -j
 sudo make install
 ```
