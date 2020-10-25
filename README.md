@@ -15,21 +15,27 @@ howto build
 
 1. clone CloudCompare
 
+```
 mkdir cc
 cd cc
 git clone https://github.com/CloudCompare/CloudCompare.git
+```
 
 2. add this plugin as submodule in plugins
 
+```
 cd CloudCompare/plugins/core/Standard
 git submodule add git@gitlab.com:theadib/jsonrpcplugin.git
+```
 
 3. build CloudCompare
 
+```
 cd cc/CloudCompare
 mkdir build
 cd build
 cmake ..
 make -j
 sudo make install
+```
 
