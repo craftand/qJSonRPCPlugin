@@ -18,7 +18,7 @@ howto build
 ```
 mkdir cc
 cd cc
-git clone https://github.com/CloudCompare/CloudCompare.git
+git clone --recursive https://github.com/CloudCompare/CloudCompare.git
 ```
 
 2. add this plugin as submodule in plugins
