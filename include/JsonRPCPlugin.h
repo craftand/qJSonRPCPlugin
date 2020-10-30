@@ -54,7 +54,6 @@ public:
 	~JsonRPCPlugin() override = default;
 
 	// Inherited from ccStdPluginInterface
-	void onNewSelection( const ccHObject::Container &selectedEntities ) override;
 	QList<QAction *> getActions() override;
 public slots:
     void triggered(bool checked);
