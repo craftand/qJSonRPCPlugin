@@ -9,6 +9,7 @@ Currently implemented commands:
 - open: opens a file from filesystem
 - clear: clears all clouds
 
+This plugin is published under GNU General Public License v3.0 or later.
 
 howto build
 -----------
