@@ -145,6 +145,13 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
                 }
             }
 
+            // the object name in CC treeview
+            QString objname = params["name"].toString().trimmed();
+            if(!objname.isEmpty())
+            {
+                newGroup->setName(objname);
+            }
+
             m_app->addToDB(newGroup);
             need_redraw = true;
             result = JsonRPCResult::success(0);

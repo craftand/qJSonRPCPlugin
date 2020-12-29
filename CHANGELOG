@@ -1,5 +1,8 @@
 gJsonRPCPlugin versions
 
+2020-12-29 1.1
+add option <name> in command <open> to specify name caption in CC treeview 
+
 2020-12-29 1.0
 add command <version> to get version information
 
