@@ -152,6 +152,16 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
                 newGroup->setName(objname);
             }
 
+            QString parentname = params["parent"].toString().trimmed();
+            if(!parentname.isEmpty())
+            {
+                auto parent = createParent(parentname);
+                if(parent)
+                {
+                    parent->addChild(newGroup);
+                }
+            }
+
             m_app->addToDB(newGroup);
             need_redraw = true;
             result = JsonRPCResult::success(0);
@@ -189,4 +199,58 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
     }
 
     return result;
+}
+
+// concatenate the names recursively
+QString JsonRPCPlugin::recursiveName(ccHObject *obj)
+{
+    QString name;
+
+    while(obj) {
+        name.prepend(obj->getName()+"/");
+        obj = obj->getParent();
+    }
+
+    return name;
+}
+
+
+// select objects along the path and create if not existing
+ccHObject *JsonRPCPlugin::createParent(QString path)
+{
+    QStringList tokens = path.split("/");
+    qDebug() << "createParent() " << path << tokens;
+    auto parent = m_app->dbRootObject();
+    while(!tokens.isEmpty() && parent)
+    {
+        if(!tokens.first().trimmed().isEmpty())
+        {
+            ccHObject *next{nullptr};
+            ccHObject::Container filteredChildren;
+            parent->filterChildren(filteredChildren, false, CC_TYPES::HIERARCHY_OBJECT, true);
+            for(const auto &child: filteredChildren)
+            {
+                qDebug() << "iterate name:" << child->getName() << ", type:" << child->getClassID() << " recursive: " << recursiveName(child);
+
+                if(child->getName().compare(tokens.first().trimmed(), Qt::CaseInsensitive) == 0) {
+                    // name matches
+                    next = child;
+                    break;
+                }
+            }
+            if(!next)
+            {
+                // not found; create one
+                next = new ccHObject(tokens.first().trimmed());
+                if(!next) {
+                    return parent;
+                }
+                parent->addChild(next);
+                m_app->addToDB(next);
+            }
+            parent = next;
+        }
+        tokens.removeFirst();
+    }
+    return parent;
 }

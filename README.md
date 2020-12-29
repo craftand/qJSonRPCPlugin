@@ -86,7 +86,8 @@ interface
   filter: string, optional, filter identificator, if not given then CloudCompare identifies fileformat based on extension
   silent: bool, optional, if true, then filterdialog is suppressed
   transformation: list of float (16values), optional, after import this transformation matrix is applied to the object,
-  name: specify name in CC object treeview
+  name: specify caption name in CC object treeview
+  parent: specify position in CC object treeview, parent  names are separated by "/"
 - clear - clear all objects
 - version - return version number of plugin
 ```
