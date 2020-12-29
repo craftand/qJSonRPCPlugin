@@ -98,7 +98,7 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
             parameters.shiftHandlingMode = ccGlobalShiftManager::DIALOG_IF_NECESSARY;
             parameters.coordinatesShift = &loadCoordinatesShift;
             parameters.coordinatesShiftEnabled = &loadCoordinatesTransEnabled;
-            parameters.parentWidget = m_app->getActiveGLWindow();
+            parameters.parentWidget = m_app->getActiveGLWindow()->asWidget();
         }
 
         if(params.contains("silent"))
