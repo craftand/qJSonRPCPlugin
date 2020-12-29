@@ -154,20 +154,25 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
             result = JsonRPCResult::error(1, "cancelled by user");
         }
     }
-	else if (method == "clear")
-	{
+    else if (method == "clear")
+    {
 
         // remove everything below root
         auto root = m_app->dbRootObject();
         ccHObject* child;
         while ((child = root->getChild(0)) != nullptr)
-		{
+        {
             m_app->removeFromDB(child, true);
         }
         need_redraw = true;
         result = JsonRPCResult::success(0);
     }
-    
+    else if (method == "version")
+    {
+        // return version number of plugin
+        result = JsonRPCResult::success(version);
+    }
+
 	// redraw
     if (need_redraw)
 	{

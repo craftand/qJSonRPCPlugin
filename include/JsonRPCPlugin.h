@@ -42,6 +42,7 @@ public slots:
 private:
 	//! Default action
     QAction* m_action{nullptr};
+    const QString version{"1.0"};
 protected:
 	/// server that emit the execute signals
     JsonRPCServer rpc_server;
