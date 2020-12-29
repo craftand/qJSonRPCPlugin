@@ -105,9 +105,9 @@ In order to load the plugin during debugging it must placed in a folder that is 
 
 I set a link in the .local/share folder to the recent compiled version:
 
-`
+```
 ln -s build-CloudCompare-Desktop-Debug/plugins/core/Standard/qJSonRPCPlugin/libQJSON_RPC_PLUGINd.so ~/.local/share/CCCorp/CloudCompare/plugins/libQJSON_RPC_PLUGINd.so
-`
+```
 
 contact
 -------
