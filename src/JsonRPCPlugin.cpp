@@ -101,7 +101,7 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
             parameters.parentWidget = m_app->getActiveGLWindow()->asWidget();
         }
 
-        if(params.contains("silent"))
+        if(params.contains("silent") && (params["silent"].toBool() == true))
 		{
             parameters.alwaysDisplayLoadDialog = false;
         }

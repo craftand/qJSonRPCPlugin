@@ -87,13 +87,11 @@ void JsonRPCServer::processTextMessage(QString message)
         result = JsonRPCResult::error(-32600, "Invalid Request");
     }
     // now build JSON response
-    if(!doc.object().contains("id")) {
-        // abort here, on notification there is NO RESPONSE
-        return;
-    }
     QJsonObject response;
     response["jsonrpc"] = "2.0";
-    response["id"] = obj.value("id");
+    if(obj.contains("id")) {
+        response["id"] = obj.value("id");
+    }
     if(result.isError) {
         QJsonObject error;
         error["code"] = result.error_code;
