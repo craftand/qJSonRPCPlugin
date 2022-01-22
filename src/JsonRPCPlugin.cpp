@@ -96,8 +96,8 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
         {
             parameters.alwaysDisplayLoadDialog = true;
             parameters.shiftHandlingMode = ccGlobalShiftManager::DIALOG_IF_NECESSARY;
-            parameters.coordinatesShift = &loadCoordinatesShift;
-            parameters.coordinatesShiftEnabled = &loadCoordinatesTransEnabled;
+            parameters._coordinatesShift = &loadCoordinatesShift;
+            parameters._coordinatesShiftEnabled = &loadCoordinatesTransEnabled;
             parameters.parentWidget = m_app->getActiveGLWindow()->asWidget();
         }
 
