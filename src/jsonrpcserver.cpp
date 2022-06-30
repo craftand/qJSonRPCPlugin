@@ -82,7 +82,7 @@ void JsonRPCServer::processTextMessage(QString message)
     JsonRPCResult result;
     if(!method.isEmpty() && !obj.value("jsonrpc").toString().isEmpty()) {
         // perform the RPC
-        result = emit execute(method, params);
+        result = Q_EMIT execute(method, params);
     } else {
         result = JsonRPCResult::error(-32600, "Invalid Request");
     }

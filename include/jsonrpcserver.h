@@ -48,7 +48,7 @@ public:
     void listen(unsigned int port);
     void close();
 
-signals:
+Q_SIGNALS:
     JsonRPCResult execute(QString method, QMap<QString, QVariant> params);
 private slots:
     void onNewConnection();
