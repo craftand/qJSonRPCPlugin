@@ -91,14 +91,16 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
         //to use the same 'global shift' for multiple files
 		CCVector3d loadCoordinatesShift(0, 0, 0);
         bool loadCoordinatesTransEnabled = false;
+		bool loadCoordinatesTransForced = false;
 
         FileIOFilter::LoadParameters parameters;
         {
             parameters.alwaysDisplayLoadDialog = true;
             parameters.shiftHandlingMode = ccGlobalShiftManager::DIALOG_IF_NECESSARY;
             parameters._coordinatesShift = &loadCoordinatesShift;
-            parameters._coordinatesShiftEnabled = &loadCoordinatesTransEnabled;
-            parameters.parentWidget = m_app->getActiveGLWindow()->asWidget();
+			parameters._coordinatesShiftEnabled = &loadCoordinatesTransEnabled;
+			parameters._coordinatesShiftForced = &loadCoordinatesTransForced;
+			parameters.parentWidget = m_app->getActiveGLWindow()->asWidget();
         }
 
         if(params.contains("silent") && (params["silent"].toBool() == true))
