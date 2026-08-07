@@ -30,18 +30,21 @@
 //CC plugins
 #include <ccMainAppInterface.h>
 
-JsonRPCPlugin::JsonRPCPlugin(QObject* parent)
+BeaconRPCPlugin::BeaconRPCPlugin(QObject* parent)
 	: QObject( parent )
-	, ccStdPluginInterface( ":/CC/plugin/JsonRPCPlugin/info.json" )
+	, ccStdPluginInterface( ":/CC/plugin/BeaconRPCPlugin/info.json" )
 {
-    qDebug() << "JsonRPCPlugin::JsonRPCPlugin";
+    qDebug() << "BeaconRPCPlugin::BeaconRPCPlugin";
 
-    connect(&rpc_server, &JsonRPCServer::execute, this, &JsonRPCPlugin::execute);
+    connect(&rpc_server, &JsonRPCServer::execute, this, &BeaconRPCPlugin::execute);
+
+    // Auto-start RPC server listening on port 41980 when CloudCompare launches
+    rpc_server.listen(41980);
 }
 
-QList<QAction*> JsonRPCPlugin::getActions()
+QList<QAction*> BeaconRPCPlugin::getActions()
 {
-    qDebug() << "JsonRPCPlugin::getActions";
+    qDebug() << "BeaconRPCPlugin::getActions";
 
 	// default action (if it has not been already created, this is the moment to do it)
 	if ( !m_action )
@@ -50,23 +53,23 @@ QList<QAction*> JsonRPCPlugin::getActions()
 		m_action->setToolTip( getDescription() );
         m_action->setIcon( getIcon() );
         m_action->setCheckable(true);
-        m_action->setChecked(false);
+        m_action->setChecked(true); // Default to active/checked
 		m_action->setEnabled(true);
 
 		// Connect appropriate signal
-        connect( m_action, &QAction::triggered, this, &JsonRPCPlugin::triggered);
+        connect( m_action, &QAction::triggered, this, &BeaconRPCPlugin::triggered);
 	}
 
     return { m_action };
 }
 
-void JsonRPCPlugin::triggered(bool checked)
+void BeaconRPCPlugin::triggered(bool checked)
 {
-    qDebug() << "JsonRPCPlugin::triggered " << checked;
+    qDebug() << "BeaconRPCPlugin::triggered " << checked;
 
     if (checked)
 	{
-        rpc_server.listen(6001);
+        rpc_server.listen(41980);
     }
 	else
 	{
@@ -74,7 +77,7 @@ void JsonRPCPlugin::triggered(bool checked)
     }
 }
 
-JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> params)
+JsonRPCResult BeaconRPCPlugin::execute(QString method, QMap<QString, QVariant> params)
 {
     qDebug() << method << params;
     if (m_app == nullptr)
@@ -217,7 +220,7 @@ JsonRPCResult JsonRPCPlugin::execute(QString method, QMap<QString, QVariant> par
 }
 
 // concatenate the names recursively
-QString JsonRPCPlugin::recursiveName(ccHObject* obj)
+QString BeaconRPCPlugin::recursiveName(ccHObject* obj)
 {
     QString name;
 
@@ -231,7 +234,7 @@ QString JsonRPCPlugin::recursiveName(ccHObject* obj)
 }
 
 // select objects along the path and create if not existing
-ccHObject* JsonRPCPlugin::createParent(QString path)
+ccHObject* BeaconRPCPlugin::createParent(QString path)
 {
 	QStringList tokens = path.split("/");
 	qDebug() << "createParent() " << path << tokens;

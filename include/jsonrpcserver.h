@@ -48,6 +48,8 @@ public:
     void listen(unsigned int port);
     void close();
 
+    static QString getLocalBeaconToken();
+
 Q_SIGNALS:
     JsonRPCResult execute(QString method, QMap<QString, QVariant> params);
 private slots:

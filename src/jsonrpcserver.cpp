@@ -65,6 +65,35 @@ void JsonRPCServer::onClosed()
     qDebug() << "JsonRPCServer::onClosed";
 }
 
+#ifdef _WIN32
+#include <windows.h>
+#include <wincred.h>
+#elif defined(__APPLE__)
+#include <Security/Security.h>
+#endif
+
+QString JsonRPCServer::getLocalBeaconToken()
+{
+#ifdef _WIN32
+    PCREDENTIALW pcred = NULL;
+    if (CredReadW(L"local_token@BeaconCADOrchestrator", CRED_TYPE_GENERIC, 0, &pcred)) {
+        QString token = QString::fromWCharArray(
+            reinterpret_cast<const wchar_t*>(pcred->CredentialBlob),
+            pcred->CredentialBlobSize / sizeof(wchar_t)
+        );
+        CredFree(pcred);
+#ifndef NDEBUG
+        qDebug() << "[BeaconRPC Auth DEBUG] local_token@BeaconCADOrchestrator is in use. Token value:" << token;
+#endif
+        return token;
+    }
+#elif defined(__APPLE__)
+    // TODO(macOS): Retrieve local_token@BeaconCADOrchestrator from macOS Keychain using SecItemCopyMatching
+    // Target Service/Account: "local_token@BeaconCADOrchestrator" / "BeaconCADOrchestrator"
+#endif
+    return QString();
+}
+
 void JsonRPCServer::processTextMessage(QString message)
 {
     QWebSocket *pClient = qobject_cast<QWebSocket *>(sender());
@@ -78,6 +107,29 @@ void JsonRPCServer::processTextMessage(QString message)
     auto params = obj.value("params").toVariant().toMap();
 
     qDebug() << "method: " << method << ", params: " << params;
+    
+    // Validate local token if stored in Windows Credential Manager
+    QString expectedToken = getLocalBeaconToken();
+    if (!expectedToken.isEmpty()) {
+        QString providedToken = params.value("auth_token").toString();
+        if (providedToken.isEmpty()) {
+            providedToken = params.value("token").toString();
+        }
+        if (providedToken != expectedToken) {
+            qWarning() << "[BeaconRPC Auth Error] Unauthorized RPC call: invalid or missing auth_token";
+            JsonRPCResult result = JsonRPCResult::error(-32001, "Unauthorized: Invalid auth_token");
+            QJsonObject response;
+            response["jsonrpc"] = "2.0";
+            if (obj.contains("id")) response["id"] = obj.value("id");
+            QJsonObject error;
+            error["code"] = result.error_code;
+            error["message"] = result.error_message;
+            response["error"] = error;
+            pClient->sendTextMessage(QJsonDocument(response).toJson());
+            return;
+        }
+    }
+
     // check invalid JSON RPC
     JsonRPCResult result;
     if(!method.isEmpty() && !obj.value("jsonrpc").toString().isEmpty()) {

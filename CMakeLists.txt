@@ -4,7 +4,7 @@
 option( PLUGIN_STANDARD_QJSONRPC "Install Json RPC plugin" OFF )
 
 if ( PLUGIN_STANDARD_QJSONRPC )
-	project( QJSON_RPC_PLUGIN )
+	project( QBEACON_RPC_PLUGIN )
 	 
 	AddPlugin( NAME ${PROJECT_NAME} )
 
@@ -20,6 +20,8 @@ if ( PLUGIN_STANDARD_QJSONRPC )
     )
 
 	if (WIN32)
+		target_link_libraries(${PROJECT_NAME} Advapi32)
+
 		# copy Qt's Network abd WebSockets DLLs
 		get_target_property( Qt6_NETWORK_LIB_LOCATION Qt6::Network LOCATION_RELEASE )
 		copy_files(${Qt6_NETWORK_LIB_LOCATION} "${CLOUDCOMPARE_DEST_FOLDER}" 0) #mind the quotes!

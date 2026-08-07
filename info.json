@@ -1,18 +1,18 @@
 {
 	"type" : "Standard",
-	"name" : "Json RPC (Standard Plugin)",
-	"icon" : ":/CC/plugin/JsonRPCPlugin/images/icon.png",
-	"description": "This is a Json RPC interface for CloudCompare.",
+	"name" : "Beacon RPC (Standard Plugin)",
+	"icon" : ":/CC/plugin/BeaconRPCPlugin/images/icon.png",
+	"description": "This is a Beacon JSON-RPC interface for CloudCompare.",
 	"authors" : [
 		{
-			"name" : "theAdib",
-			"email" : "theadib@gmail.com"
+			"name" : "Craft & Beacon",
+			"email" : "admin@craftand.com"
 		}
 	],
 	"maintainers" : [
 		{
-			"name" : "theAdib",
-			"email" : "theadib@gmail.com"
+			"name" : "Craft & Beacon",
+			"email" : "admin@craftand.com"
 		}
 	],
 	"references" : [
@@ -22,3 +22,4 @@
 		}
 	]
 }
+
